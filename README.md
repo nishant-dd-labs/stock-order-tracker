@@ -48,7 +48,7 @@ Blue text is typed in, black text is a formula. New rows take over the formulas,
 | | |
 | --- | --- |
 | LibreOffice 24.2 | Yes. All 577 formulas compared with a separate calculation in Python |
-| Excel for Windows | Not yet |
+| Excel for Windows | Yes, version 16.0.20729 (Microsoft 365), on 26 December 2026. An order for 12 `BRK-02` took the dashboard from 3 items to 4, and a purchase of 50 took it back to 3 |
 
 The formulas avoid functions that only Microsoft 365 has, such as `FILTER` and `XLOOKUP`.
 
