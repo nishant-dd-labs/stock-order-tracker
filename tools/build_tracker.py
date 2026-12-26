@@ -159,6 +159,8 @@ def make_formats(book):
         "as_of_label": fmt(align="right", font_color=theme.MUTED),
         "total": fmt(bold=True, num_format="#,##0", align="right", **line),
         "total_money": fmt(bold=True, num_format="$#,##0", align="right", **line),
+        "date_column": fmt(align="left"), "date_after_column": fmt(align="left", indent=1),
+        "text_after_column": fmt(indent=1),
         "after": fmt(indent=1), "head_after": fmt(indent=1, **head),
         "line": book.add_format({"bottom": 1, "bottom_color": theme.RULE}),
         "bad": book.add_format({"font_color": theme.ALERT, "bg_color": theme.ALERT_TINT,
@@ -179,7 +181,8 @@ def write_table(sheet, name, title, help_text, columns, rows, f, freeze_cols=1):
     table_columns = []
     for col, (header, width, style, formula) in enumerate(columns):
         cell = f[style] if formula else f[f"{style}_in"]
-        sheet.set_column(col, col, width)
+        # A new table row takes its alignment from the column, not from the table's format.
+        sheet.set_column(col, col, width, f.get(f"{style}_column"))
         right = style in ("count", "calc", "money", "dash")
         entry = {"header": header, "format": cell,
                  "header_format": f[
